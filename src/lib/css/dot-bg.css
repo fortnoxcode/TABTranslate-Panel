@@ -1,0 +1,17 @@
+body,
+#app-theme-root {
+  --dot-bg: var(--color-base-200);
+  --dot-color: var(--color-neutral-700);
+  --dot-size: 1px;
+  --dot-space: 20px;
+
+  position: relative;
+  isolation: isolate;
+
+  background:
+    linear-gradient(90deg, var(--dot-bg) calc(var(--dot-space) - var(--dot-size)), transparent 1%)
+      center / var(--dot-space) var(--dot-space),
+    linear-gradient(var(--dot-bg) calc(var(--dot-space) - var(--dot-size)), transparent 1%)
+      center / var(--dot-space) var(--dot-space),
+    var(--dot-color);
+}

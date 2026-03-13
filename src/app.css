@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin "daisyui" {
+	themes: light,
+dark,
+cupcake,
+bumblebee,
+emerald,
+corporate,
+synthwave,
+retro,
+cyberpunk,
+valentine,
+halloween,
+garden,
+forest,
+aqua,
+lofi,
+pastel,
+fantasy,
+wireframe,
+black,
+luxury,
+dracula,
+cmyk,
+autumn,
+business,
+acid,
+lemonade,
+night,
+coffee,
+winter,
+dim,
+nord,
+sunset,
+caramellatte,
+abyss,
+silk;
+}
+
+@import '$lib/css/fonts.css';
+@import '$lib/css/utils.css';
+
+@theme {
+	--font-aeroport: 'SomeFont', sans-serif;
+
+	--breakpoint-desktop: 1024px;
+	--breakpoint-tablet: 768px;
+
+	--height-screen-dynamic: calc(var(--vh, 1vh) * 100);
+	--min-height-screen-dynamic: calc(var(--vh, 1vh) * 100);
+
+	--color-custom-red: #e80020;
+}
