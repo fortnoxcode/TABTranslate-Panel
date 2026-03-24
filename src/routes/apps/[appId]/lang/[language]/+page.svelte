@@ -25,7 +25,12 @@
 			return data.rows;
 		}
 
-		return data.rows.filter((row) => row.key.toLowerCase().includes(normalizedSearch));
+		return data.rows.filter((row) => {
+			const keyMatches = row.key.toLowerCase().includes(normalizedSearch);
+			const currentTextMatches = row.currentValue.toLowerCase().includes(normalizedSearch);
+
+			return keyMatches || currentTextMatches;
+		});
 	});
 	const visibleRows = $derived(filteredRows.slice(0, visibleCount));
 	const remainingRows = $derived(Math.max(filteredRows.length - visibleRows.length, 0));
@@ -93,12 +98,17 @@
 				<label class="form-control w-full lg:max-w-md">
 					<div class="label pb-2">
 						<span class="label-text text-xs font-semibold uppercase tracking-[0.16em]">
-							Search by key
+							Search
 						</span>
 					</div>
 					<label class="input input-bordered flex items-center gap-2">
 						<Search class="text-base-content/50 h-4 w-4 shrink-0" />
-						<input class="w-full" type="text" placeholder="some.key" bind:value={searchQuery} />
+						<input
+							class="w-full"
+							type="text"
+							placeholder="key or current text"
+							bind:value={searchQuery}
+						/>
 					</label>
 				</label>
 

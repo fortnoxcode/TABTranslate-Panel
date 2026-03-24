@@ -10,6 +10,10 @@
 
 <svelte:head>
 	<title>{data.appTitle}</title>
+	<meta name="title" content={data.appTitle} />
+	<meta property="og:title" content={data.appTitle} />
+	<meta property="og:site_name" content={data.appTitle} />
+	<meta name="twitter:title" content={data.appTitle} />
 </svelte:head>
 
 <div
