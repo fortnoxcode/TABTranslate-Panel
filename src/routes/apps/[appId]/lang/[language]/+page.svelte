@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import {
 		BadgeInfo,
 		ChevronDown,
@@ -9,6 +10,7 @@
 		Save,
 		Search
 	} from 'svelte-lucide';
+	import type { SubmitFunction } from '@sveltejs/kit';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form?: ActionData } = $props();
@@ -18,6 +20,12 @@
 
 	let searchQuery = $state('');
 	let visibleCount = $state(INITIAL_ROWS);
+
+	const enhanceSave: SubmitFunction = () => {
+		return async ({ update }) => {
+			await update({ reset: false });
+		};
+	};
 
 	const normalizedSearch = $derived(searchQuery.trim().toLowerCase());
 	const filteredRows = $derived.by(() => {
@@ -134,7 +142,7 @@
 				</div>
 			{/if}
 
-			{#each visibleRows as row (row)}
+			{#each visibleRows as row (row.key)}
 				<article
 					id={row.anchorId}
 					class="rounded-box border-base-300 bg-base-100 overflow-hidden border shadow-sm"
@@ -179,7 +187,12 @@
 							</div>
 
 							{#if data.isAdmin}
-								<form method="POST" action="?/saveTranslation" class="space-y-3">
+								<form
+									method="POST"
+									action="?/saveTranslation"
+									class="space-y-3"
+									use:enhance={enhanceSave}
+								>
 									<input type="hidden" name="key" value={row.key} />
 									<textarea
 										class="textarea textarea-bordered min-h-28 w-full leading-6"
@@ -213,6 +226,7 @@
 									method="POST"
 									action="?/submitSuggestion"
 									class="rounded-box border-base-300 bg-base-200/35 space-y-4 border p-4"
+									use:enhance
 								>
 									<input type="hidden" name="key" value={row.key} />
 									<label class="form-control">
